@@ -54,6 +54,7 @@ alias t=tree
 alias j=just
 alias bctl=bluetoothctl
 alias ip='ip --color'
+alias glowp='glow --width 120 -p'
 
 lofigirl() {mpv "https://youtube.com/watch?v=jfKfPfyJRdk"} # hiphop radio
 tldr() {curl cht.sh/"$1"} # silly manpage skip
@@ -172,6 +173,16 @@ f () {
     . "$NNN_TMPFILE"
     rm -f -- "$NNN_TMPFILE" > /dev/null
   fi
+}
+
+# kitty scrollback trying to be special
+clear() {
+  printf '\033[H\033[2J\033[3J'
+}
+
+# save path to clipboard
+pathy() {
+  readlink -f "${1:-.}" | clipcopy
 }
 
 # random color vars :3 ######################################################## colors
