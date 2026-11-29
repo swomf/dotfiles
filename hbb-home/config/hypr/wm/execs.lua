@@ -1,6 +1,8 @@
 hl.on("hyprland.start", function()
   -- Bar, wallpaper
   hl.exec_cmd("hyprpaper")
+  -- oled
+  hl.exec_cmd("hypridle")
 
   hl.exec_cmd("sleep 1 && gentoo-pipewire-launcher")
   hl.exec_cmd("sleep 2 && ags run")
@@ -27,9 +29,10 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("hyprpm reload")
 
   -- Clipboard history
+  hl.exec_cmd("wl-paste --type image --watch cliphist store")
   hl.exec_cmd("wl-paste --watch cliphist store")
 
   -- Cursor
-  --hl.exec_cmd("hyprctl setcursor Qogir 32")
+  hl.exec_cmd("hyprctl setcursor Blackbriar 24")
   --hl.exec_cmd("sleep 5 && gsettings set org.gnome.desktop.interface cursor-theme Blackbriar && gsettings set org.gnome.desktop.interface cursor-size 32")
 end)
