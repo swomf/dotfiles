@@ -5,6 +5,7 @@ import Notifd from "gi://AstalNotifd"
 import style from "./style.scss"
 import Bar from "./widget/Bar"
 import NotificationPopups from "./notifications/NotificationPopups"
+import { watchLowBattery } from "./notifications/lowBattery"
 import { configureNotificationPersistence } from "./notifications/persistence"
 import NotificationCenter, { showCenter } from "./notifications/NotificationCenter"
 import Runner, { openRunner } from "./runner/Runner"
@@ -53,6 +54,7 @@ app.start({
     monitors.map(Bar)
     monitors.map(NotificationPopups)
     NotificationCenter()
+    app.connect("shutdown", watchLowBattery())
     Runner()
   },
 })
