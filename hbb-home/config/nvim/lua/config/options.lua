@@ -4,6 +4,9 @@
 vim.g.snacks_animate_scroll = false
 vim.opt.conceallevel = 0
 
+vim.filetype.add({ extension = { mdx = "mdx" } })
+vim.treesitter.language.register("markdown", "mdx")
+
 -- tabbing behavior
 -- vim.opt.expandtab = false
 -- vim.opt.tabstop = 4
